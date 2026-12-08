@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #define MAX 20
 
@@ -7,17 +8,56 @@ typedef struct {
     float kalori, gula, lemak, protein, karbohidrat, natrium;
 } Produk;
 
-Produk data[MAX] = {
-    {"Susu Cokelat", "Minuman", 150, 20, 4, 6, 22, 120},
-    {"Biskuit Gandum", "Makanan", 180, 8, 7, 3, 27, 150},
-    {"Yogurt Stroberi", "Minuman", 110, 12, 3, 5, 16, 80},
-    {"Keripik Kentang", "Makanan", 250, 2, 15, 3, 26, 300},
-    {"Jus Jeruk Kemasan", "Minuman", 100, 18, 0, 1, 24, 15}
-};
+Produk data[MAX];
+int jumlah = 0;
 
-int jumlah = 5;
+// 2. DEKLARASI FUNGSI (PROTOTYPE)
+void inputTeks(char teks[], int ukuran);
+float inputAngka(char pesan[], float min, float max);
+void tampilProduk(int i);
+void tambahData();
+void tampilData();
+float nilaiGizi(Produk p, int pilihan);
+void analisisGizi();
+float hitungSkorGizi(Produk p);
+void sortingGizi();
+char hurufKecil(char c);
+int cocokNama(char teks[], char cari[]);
+void cariData();
 
-// 2. INPUT TEKS
+// 3. PROGRAM UTAMA
+int main() {
+    int pilihan;
+
+    do {
+        printf("\n==================================\n");
+        printf(" SISTEM ANALISIS KANDUNGAN GIZI\n");
+        printf("==================================\n");
+        printf("1. Tambah Data Produk\n");
+        printf("2. Tampilkan Data Produk\n");
+        printf("3. Analisis Kandungan Gizi\n");
+        printf("4. Sorting Skor Gizi\n");
+        printf("5. Searching Produk\n");
+        printf("6. Keluar\n");
+        printf("==================================\n");
+
+        pilihan = (int)inputAngka("Pilih menu (1-6): ", 1, 6);
+
+        switch (pilihan) {
+            case 1: tambahData(); break;
+            case 2: tampilData(); break;
+            case 3: analisisGizi(); break;
+            case 4: sortingGizi(); break;
+            case 5: cariData(); break;
+            case 6: printf("\nProgram selesai. Terima kasih!\n"); break;
+        }
+
+    } while (pilihan != 6);
+
+    return 0;
+}
+
+// 4. INPUT TEKS
 void inputTeks(char teks[], int ukuran) {
     int i = 0, c;
 
@@ -29,7 +69,7 @@ void inputTeks(char teks[], int ukuran) {
     teks[i] = '\0';
 }
 
-// 3. INPUT ANGKA
+// 5. INPUT ANGKA
 float inputAngka(char pesan[], float min, float max) {
     float angka;
     int valid, c;
@@ -43,14 +83,13 @@ float inputAngka(char pesan[], float min, float max) {
         if (valid != 1 || angka != angka ||
             angka < min || angka > max)
             printf("Input tidak valid!\n");
-
         else
             return angka;
 
     } while (1);
 }
 
-// 4. MENAMPILKAN PRODUK
+// 6. MENAMPILKAN PRODUK
 void tampilProduk(int i) {
     printf("\nNama         : %s\n", data[i].nama);
     printf("Jenis        : %s\n", data[i].jenis);
@@ -62,7 +101,7 @@ void tampilProduk(int i) {
     printf("Natrium      : %.2f mg\n", data[i].natrium);
 }
 
-// 5. TAMBAH DATA
+// 7. TAMBAH DATA
 void tambahData() {
     if (jumlah >= MAX) {
         printf("\nData sudah penuh!\n");
@@ -92,9 +131,14 @@ void tambahData() {
     printf("\nProduk berhasil ditambahkan!\n");
 }
 
-// 6. TAMPIL DATA
+// 8. TAMPIL DATA
 void tampilData() {
     printf("\n=== DATA PRODUK ===\n");
+
+    if (jumlah == 0) {
+        printf("Belum ada data produk!\n");
+        return;
+    }
 
     for (int i = 0; i < jumlah; i++) {
         printf("\nProduk ke-%d", i + 1);
@@ -104,7 +148,7 @@ void tampilData() {
     printf("\nTotal produk: %d/%d\n", jumlah, MAX);
 }
 
-// 7. MENGAMBIL NILAI GIZI
+// 9. MENGAMBIL NILAI GIZI
 float nilaiGizi(Produk p, int pilihan) {
     switch (pilihan) {
         case 0: return p.kalori;
@@ -117,7 +161,7 @@ float nilaiGizi(Produk p, int pilihan) {
     return 0;
 }
 
-// 8. ANALISIS GIZI
+// 10. ANALISIS GIZI
 void analisisGizi() {
     char *nama[] = {
         "Kalori", "Gula", "Lemak",
@@ -161,7 +205,7 @@ void analisisGizi() {
     }
 }
 
-// 9. MENGHITUNG SKOR GIZI
+// 11. MENGHITUNG SKOR GIZI
 float hitungSkorGizi(Produk p) {
     float protein = p.protein / 10 * 40;
     float gula = (1 - p.gula / 25) * 20;
@@ -177,9 +221,14 @@ float hitungSkorGizi(Produk p) {
     return protein + gula + lemak + natrium;
 }
 
-// 10. SORTING BUBBLE SORT
+// 12. SORTING BUBBLE SORT
 void sortingGizi() {
     Produk sementara;
+
+    if (jumlah == 0) {
+        printf("\nBelum ada data untuk diurutkan!\n");
+        return;
+    }
 
     for (int i = 0; i < jumlah - 1; i++) {
         for (int j = 0; j < jumlah - i - 1; j++) {
@@ -202,7 +251,7 @@ void sortingGizi() {
     }
 }
 
-// 11. PENCARIAN NAMA
+// 13. PENCARIAN NAMA
 char hurufKecil(char c) {
     if (c >= 'A' && c <= 'Z')
         c += 32;
@@ -226,10 +275,15 @@ int cocokNama(char teks[], char cari[]) {
     return 0;
 }
 
-// 12. LINEAR SEARCH
+// 14. LINEAR SEARCH
 void cariData() {
     char cari[50];
     int ketemu = 0;
+
+    if (jumlah == 0) {
+        printf("\nBelum ada data untuk dicari!\n");
+        return;
+    }
 
     printf("\nMasukkan nama produk: ");
     inputTeks(cari, 50);
@@ -250,36 +304,4 @@ void cariData() {
         printf("\nProduk tidak ditemukan!\n");
     else
         printf("\nDitemukan %d produk.\n", ketemu);
-}
-
-// 13. PROGRAM UTAMA
-int main() {
-    int pilihan;
-
-    do {
-        printf("\n==================================\n");
-        printf(" SISTEM ANALISIS KANDUNGAN GIZI\n");
-        printf("==================================\n");
-        printf("1. Tambah Data Produk\n");
-        printf("2. Tampilkan Data Produk\n");
-        printf("3. Analisis Kandungan Gizi\n");
-        printf("4. Sorting Skor Gizi\n");
-        printf("5. Searching Produk\n");
-        printf("6. Keluar\n");
-        printf("==================================\n");
-
-        pilihan = (int)inputAngka("Pilih menu (1-6): ", 1, 6);
-
-        switch (pilihan) {
-            case 1: tambahData(); break;
-            case 2: tampilData(); break;
-            case 3: analisisGizi(); break;
-            case 4: sortingGizi(); break;
-            case 5: cariData(); break;
-            case 6: printf("\nProgram selesai. Terima kasih!\n"); break;
-        }
-
-    } while (pilihan != 6);
-
-    return 0;
 }
