@@ -43,13 +43,13 @@ int main() {
 
         pilihan = (int)inputAngka("Pilih menu (1-6): ", 1, 6);
 
-        switch (pilihan) {
-            case 1: tambahData(); break;
-            case 2: tampilData(); break;
-            case 3: analisisGizi(); break;
-            case 4: sortingGizi(); break;
-            case 5: cariData(); break;
-            case 6: printf("\nProgram selesai. Terima kasih!\n"); break;
+    switch (pilihan) {
+        case 1: tambahData(); break;
+        case 2: tampilData(); break;
+        case 3: analisisGizi(); break;
+        case 4: sortingGizi(); break;
+        case 5: cariData(); break;
+        case 6: printf("\nProgram selesai. Terima kasih!\n"); break;
         }
 
     } while (pilihan != 6);

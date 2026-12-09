@@ -186,7 +186,7 @@ Program selesai. Terima kasih!
 * [Pernyataan Penggunaan AI](docs/penggunaan-ai.md)
 
 ## Link Video Presentasi
-* [Tonton Video Presentasi di Instagram]
+* [Tonton Video Presentasi di google drive](https://drive.google.com/file/d/1YkJ_JMstyLUa2gTmn2ZMob8JQ2_IHh4r/view?usp=drivesdk)
 
 ## Keterbatasan Program
 * Program belum menyediakan fitur untuk mengedit dan menghapus data produk
